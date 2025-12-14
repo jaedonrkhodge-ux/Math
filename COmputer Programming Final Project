@@ -1,0 +1,72 @@
+import math
+
+choice= input("Please select calculation choice (Basic, quadratic, sin/cos/tan): ")
+
+if choice == "Basic":
+    print('BASIC CALCULATIONS')
+
+    f_num= float(input('What is the first number?: '))
+    s_num= float(input('what is the second number?: '))
+
+    calc= input('What is the desired calculation?: +, -, *, /?')
+
+    if calc == "+":
+        print(f_num + s_num)
+    elif calc == "-":
+        print(f_num - s_num)
+    elif calc == "*":
+        print(f_num*s_num)
+    elif calc == "/":
+        if s_num == 0:
+            print("CANNOT DIVIDE BY 0")
+        else:
+            print(f_num/s_num)
+    else:
+        print("Error. Either no action selected or action not possible.")
+
+elif choice == "quadratic":
+    print("Quadratic Equation")
+
+    num_1 = float(input("Please enter the value for A: "))
+    num_2 = float(input("Please enter the value for B: "))
+    num_3 = float(input("Please enter the value for C: "))
+
+    discriminant = (num_2 ** 2) - (4 * num_1 * num_3)
+
+
+    if discriminant < 0:
+        print("No real solutions (discriminant is negative).")
+    else:
+        sol_1 = (-num_2 + math.sqrt(discriminant)) / (2 * num_1)
+        sol_2 = (-num_2 - math.sqrt(discriminant)) / (2 * num_1)
+
+        print("Solutions:", sol_1, ",", sol_2)
+elif choice == "sin/cos/tan":
+    print('Sin, Cos, Tan')
+
+    theta= float(input('what is the number?: '))
+
+    check= str(input(f'is {theta} in degrees or radians?: '))
+
+    if check == 'radians':
+        theta = math.pi/4
+        s= math.sin(theta)
+        c= math.cos(theta)
+        t= math.tan(theta)
+        print("sin", s)
+        print("cos", c)
+        print("tan", t)
+    else:
+        check == "degrees" 
+        angle_deg = 60
+        theta = math.radians(angle_deg)
+        s= math.sin(theta)
+        c= math.cos(theta)
+        t= math.tan(theta)
+        print("sin", s)
+        print("cos", c)
+        print("tan", t)
+    
+else:
+    print("Nothing was selected, therefore nothing will be done.")
+
